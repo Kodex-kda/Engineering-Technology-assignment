@@ -1,0 +1,165 @@
+<DOCTYPE html>
+    <html lng="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <title>KOFI DARKWH AGYARE</title>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container nav-wrapper">
+              <span class="brand" id="brand-home">GLAM NAIL BAR</span>
+              <div class="header-actions">
+                 <button id="cart-nav-btn" classs="cart-pull" type="button">Cart (<span id="cart-count">0</span>)</button>
+                 <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+              </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="shop-view" class="page-view active-view">
+               <section class="my container">
+                  <div class="my-banner">
+                    <div class="my-copy">
+                        <span class="badge">Delivery & Pickup</span>
+                        <h1>Reusable Hancrafted Press-On Nails</h1>
+                        <p>Sure to make heads turn</p>
+                    </div>
+                    <button type="button" class="btn-secondary" id="hero-bad-btn">View Shopping Bag</button>
+                  </div>
+               </section>
+
+               <section class="costumer-section container" aria-label="Custom Nail Set Designer">
+                <div class="customer-box">
+                    <div class=preview-stage>
+                        <svg id="live-nail-svg" viewBox="0 0 160 210" role="img" aria-label="live preview of your custom press-on nail">
+                            <path id="nail-base-path" d="M48, 185 L48, 70 Q80, 15 122,70 L112, 185 Z" fill="#f4b8c8" stroke="#ffffff" stroke-width="3"/>
+                            <path id="nail-frech-tip" d="M48,70 Q80,15 112, 70 Q80, 86 48, 70Z" fill="#ffffff" style="display:none;"/>
+                            <g id="nail-foil-group" style="display:none;">
+                                <circle cx="72" cy="85" r="5" fill="#ffd54f"/>
+                                <circle cx="92" cy="112" r="4" fill="ffd54f"/>
+                                <circle cx="70" cy="140" r="4.5" fill="ffd54f"/>
+                            </g>
+                            <polygon id="nail-gem" points="80, 148 87, 156 80, 164 73, 156" fill="#e0f7fa" stroke="#ffffff" stroke-width="1.5"  style="display:none;"/>
+                            <path id="nail-glodd-highlight" d="M62, 72 Q65, 115 62, 162" fill="none" stroke="ffffff" stroke-width="5" stroke-linecap="round" stroke-capacity="0,55"/>
+                        </svg>
+                    </div>
+
+                    <div class="costumer-contrls">
+                        <div>
+                            <span class="tag">Custom Nail Studio</span>
+                            <h2>Customize Your Press-On Nails</h2>
+                            <p>Pick your shape, color, finish and nail accent.</p>
+
+                            <div class="contrl-grid">
+                                <div class="control-block">
+                                    <label for="custom-shape">1.Nail Shape</label>
+                                    <sekect id="custon-shape">
+                                        <option value="Almond" selected>Almond</option>
+                                        <option value="Coffin">Coffin</option>
+                                        <option value="Square">Square</option>
+                                        <option value="Stiletto">Stiletto</option>
+                                    </sekect>
+                                </div>
+                                
+                                <div class="control-block">
+                                    <label>2.Base color</label>
+                                    <div class="swatch-row" role="group" aria-label="Choose base nail color">
+                                        <button type="button" class="swatch-btn active" data-colour="aguamarine" data-name="Bluish-Pink" style="background:beige;" aria-label="Bluish Pink"></button>
+                                        <button type="button" class="swatch-btn" data-colour="#b71c1c" data-name="Warm Nude" style="background:rgb(39, 36, 133);" aria-label="warm Nude"></button>
+                                        <button type="button" class="swatch-btn" data-colour="blue" data-name="Crimson RED" style="background:rgb(180, 180, 30);" aria-label="Crimson Red"></button>
+                                        <button type="button" class="swatch-btn" data-colour="pink" data-name="Jet Black" style="background:rgb(33, 196, 19);" aria-label="Jet Black"></button>
+                                    </div>
+                                </div>
+                                <div clas="control-block">
+                                    <label for="custom-finish">3.Topcoat Finsh</label>
+                                    <select id="custom-finish">
+                                        <option value="Glossy" data-extra="0" selected>HIgh-Shine Glossy</option>
+                                        <option value="Matte" data-extra="10">Velvet Matte (+GHC 20.00)</option>
+                                        <option value="Chrome" data-extra="20">Pearl Chrome Shimmer (+GHC 20.00)</option>
+                                    </select>
+
+                                </div>
+
+                                <div class="control-block">
+                                    <label for="custom-accent">4. Nail Art Accent</label>
+                                    <select id="custom-accent">
+                                        <option value="Solid Color" data-extra="0" selected>None / Solid Color</option>
+                                        <option value="French Tips" data-extra="15">Clasic White Tips (+GHC 15.00)</option>
+                                        <option value="Gold Foil" data-exxtra="20">Gold Foil Flacks (+GHC 20.00)</option>
+                                        <option value="Crysrtal Gem" data-extra="25">Crystal Rhinestone Accent (+GHC 25.00)</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <span class="price" id="custom-price-display">GHC 140.00</span>
+                            <button type="button" class="btn-secondary" id="add-custom-btn">+ Add Custom Set to Cart</button>
+                        </div>
+                    </div>
+                </div>
+               </section>
+            </div>
+
+            <div id="checkout-view" class="page-view">
+                <section class="cointainer checkout-wrapper">
+                    <button type="button" class="btn-outline" id="back-shop-btn">Back to Customizer</button>
+
+                    <div class="checkout-loyout">
+                        <div class="panel">
+                            <h2>Your Custom Sets</h2>
+                            <div id="cart-items-container"></div>
+
+                            <div class="summary-row">
+                                <span>Delivery</span>
+                                <span id="delivery-amount">GHC 50.00</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span id="total-amount">GHC 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <h2>Delivery & Payment Details</h2>
+                            <form id="checkout-form" novalidate>
+                                <div class="form-group">
+                                    <label for="customer-name">Full Name</label>
+                                    <input type="text" id="customer-name" placeholder="E.G., Kofi Manu"required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="customer-phone">Phone / WhatsApp Number</label>
+                                    <input type="tel" id="customer-phone" placeholder="E.G., 024 456 3354">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="delivery-address">Delivery Location</label>
+                                    <textarea id="delivery-address" rpes="2" placeholder="E.g., KNUST Library Mall"></textarea>
+                                </div>
+                                 <div class="form-group">
+                                    <label for="payment-methid">Payment Methid</label>
+                                    <select id="payment-methid">
+                                        <option value="Mobile Money (MTN MoMo / Telecel Cash)">Mobile Money (MTN MoMo / Telecel Cash)</option>
+                                        <option value="Pay on Delivery / Pickup">Pay on Delivery / Pickup</option>
+                                    </select>
+                                 </div>
+
+                                 <p id="form-feedback" class="feedback" aria-live="polite"></p>
+                                 <button type="submit" class="btn-secondary full-width">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <div id="toast" class="toast" role="status" aria-live="polite">Added to Cart!</div>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2026 GLAMNAIL BAR. Kumasi. Pre-Order Ony</p>
+            </div>
+        </footer>
+    </body>
+    </html>
