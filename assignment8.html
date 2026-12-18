@@ -935,9 +935,180 @@
         renderNails();
         studioStatus.textContent = "✨ Generated a fresh custom set!";
       });
-
-
       
+        document.getElementById("reset-btn").addEventListener("click", () => {
+        state.shape = "almond";
+        state.length = "medium";
+        state.nails.forEach((n) => { n.color = "#f4c2c2"; n.finish = "glossy"; n.art = "none"; });
+        selectFinger("all");
+        document.querySelectorAll("#shape-selector .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.shape === "almond"));
+        document.querySelectorAll("#length-selector .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.length === "medium"));
+        renderNails();
+        studioStatus.textContent = "Studio reset to default.";
+      });
+
+      // 3. Shopping Cart & Delivery System
+      let cart = JSON.parse(localStorage.getItem("glamnail-cart") || "[]");
+
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cartBackdrop = document.getElementById("cart-backdrop");
+      const deliveryZoneSelect = document.getElementById("delivery-zone");
+      const addressField = document.getElementById("address-field");
+      const cartStatus = document.getElementById("cart-status");
+
+      function openCart() {
+        cartDrawer.classList.add("open");
+        cartBackdrop.classList.add("open");
+        cartStatus.textContent = "";
+      }
+
+      function closeCart() {
+        cartDrawer.classList.remove("open");
+        cartBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("open-cart-btn").addEventListener("click", openCart);
+      document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+      cartBackdrop.addEventListener("click", closeCart);
+
+      function saveCart() {
+        localStorage.setItem("glamnail-cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      // Add current designed nail set to cart
+      document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+        const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+        const sizeLabel = document.getElementById("nail-size-preset").value;
+        const unitPrice = calculateCurrentSetPrice();
+        const uniqueColors = [...new Set(state.nails.map((n) => n.color))];
+        const finishes = [...new Set(state.nails.map((n) => cap(n.finish)))].join("/");
+        const arts = [...new Set(state.nails.map((n) => n.art).filter((a) => a !== "none"))];
+
+        const item = {
+          id: Date.now(),
+          title: `Custom ${cap(state.length)} ${cap(state.shape)} Set`,
+          details: `Size: ${sizeLabel} • Finish: ${finishes}${arts.length ? " • Art: " + arts.map(cap).join(", ") : ""}`,
+          colors: uniqueColors,
+          price: unitPrice,
+          qty: 1
+        };
+
+        cart.push(item);
+        saveCart();
+        studioStatus.textContent = "✔ Added to your bag!";
+        openCart();
+      });
+
+      deliveryZoneSelect.addEventListener("change", () => {
+        const fee = Number(deliveryZoneSelect.value);
+        addressField.style.display = fee > 0 ? "block" : "none";
+        renderCart();
+      });
+
+      function renderCart() {
+        const listEl = document.getElementById("cart-items-list");
+        const deliverySection = document.getElementById("delivery-section");
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById("cart-count").textContent = totalQty;
+
+        if (cart.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--muted);text-align:center;padding:2rem 0;">Your bag is empty. Design a custom nail set and add it here!</p>`;
+          deliverySection.style.display = "none";
+          document.getElementById("cart-subtotal").textContent = "GHS 0.00";
+          document.getElementById("cart-delivery-fee").textContent = "GHS 0.00";
+          document.getElementById("cart-grand-total").textContent = "GHS 0.00";
+          return;
+        }
+
+        deliverySection.style.display = "block";
+        listEl.innerHTML = "";
+
+        let subtotal = 0;
+        cart.forEach((item, index) => {
+          subtotal += item.price * item.qty;
+
+          const dotsHtml = item.colors
+            .map((c) => `<span style="display:inline-block;inline-size:12px;block-size:12px;border-radius:50%;background:${c};border:1px solid var(--border);margin-inline-end:4px;"></span>`)
+            .join("");
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <div>
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-meta">${item.details}</div>
+              <div>${dotsHtml}</div>
+              <div class="qty-controls" style="margin-block-start:0.5rem;">
+                <button type="button" class="qty-btn" data-action="dec" data-idx="${index}">−</button>
+                <span style="font-weight:700;font-size:0.9rem;">${item.qty}</span>
+                <button type="button" class="qty-btn" data-action="inc" data-idx="${index}">+</button>
+                <button type="button" class="remove-btn" data-action="remove" data-idx="${index}">Remove</button>
+              </div>
+            </div>
+            <div style="font-weight:800;color:var(--primary);white-space:nowrap;">
+              GHS ${(item.price * item.qty).toFixed(2)}
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+
+        // Wire quantity & remove buttons
+        listEl.querySelectorAll("[data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.idx);
+            const action = btn.dataset.action;
+            if (action === "inc") cart[idx].qty += 1;
+            if (action === "dec") {
+              cart[idx].qty -= 1;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            }
+            if (action === "remove") cart.splice(idx, 1);
+            saveCart();
+          });
+        });
+
+        const deliveryFee = Number(deliveryZoneSelect.value);
+        const grandTotal = subtotal + deliveryFee;
+
+        document.getElementById("cart-subtotal").textContent = `GHS ${subtotal.toFixed(2)}`;
+        document.getElementById("cart-delivery-fee").textContent = `GHS ${deliveryFee.toFixed(2)}`;
+        document.getElementById("cart-grand-total").textContent = `GHS ${grandTotal.toFixed(2)}`;
+      }
+
+      // Complete Order Validation
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        if (cart.length === 0) {
+          cartStatus.textContent = "Add a custom nail set to your bag first.";
+          return;
+        }
+
+        const deliveryFee = Number(deliveryZoneSelect.value);
+        const zoneLabel = deliveryZoneSelect.options[deliveryZoneSelect.selectedIndex].dataset.label;
+        const address = document.getElementById("delivery-address").value.trim();
+        const contact = document.getElementById("customer-phone").value.trim();
+
+        if (deliveryFee > 0 && address.length < 4) {
+          cartStatus.textContent = "Please enter your delivery hostel or street address.";
+          return;
+        }
+
+        if (contact.length < 7) {
+          cartStatus.textContent = "Please enter your name and WhatsApp number.";
+          return;
+        }
+
+        const totalText = document.getElementById("cart-grand-total").textContent;
+        cart = [];
+        saveCart();
+        document.getElementById("delivery-address").value = "";
+        document.getElementById("customer-phone").value = "";
+        cartStatus.textContent = `Order placed (${totalText}) via ${zoneLabel}! We'll message ${contact} shortly.`;
+      });
+
+      renderNails();
+      renderCart();
+    });
   </script>
 </body>
 </html>
