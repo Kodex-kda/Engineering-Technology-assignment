@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLAMNAIL BAR | Custom Nail Studio & Cart</title>
+  <style>
+    :root {
+      --bg: #fff9fb;
+      --surface: #ffffff;
+      --text: #271822;
+      --muted: #6e5966;
+      --primary: #be185d;
+      --primary-hover: #9d174d;
+      --border: #f3d6e3;
+      --stage-bg: #fdf2f8;
+      --shadow: rgba(39, 24, 34, 0.08);
+    }
+
+    body.dark-theme {
+      --bg: #140b11;
+      --surface: #21131c;
+      --text: #fdf2f8;
+      --muted: #cbb2c0;
+      --primary: #f472b6;
+      --primary-hover: #ec4899;
+      --border: #3d2434;
+      --stage-bg: #190e15;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-block-size: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      inline-size: 92%;
+      max-inline-size: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--surface);
+      border-block-end: 1px solid var(--border);
+      padding: 0.9rem 0;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn-icon {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--primary);
+    }
+
+    .cart-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    /* Main Studio Layout */
+    main {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-block-end: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .panel-header h1 {
+      font-size: 1.35rem;
+    }
+
+
+    .preview-stage {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 360px;
+    }
+
+    #nail-svg {
+      inline-size: 100%;
+      max-inline-size: 440px;
+      block-size: auto;
+      overflow: visible;
+    }
+
+    .finger-group {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .finger-group:hover {
+      transform: translateY(-4px);
+    }
+
+    .finger-label {
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--muted);
+      text-anchor: middle;
+      user-select: none;
+    }
+
+    .finger-group.selected .finger-label {
+      fill: var(--primary);
+    }
+
+    .stage-hint {
+      margin-block-start: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .summary-bar {
+      margin-block-start: 1.25rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .price-tag {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Controls */
+    .control-group {
+      margin-block-end: 1.15rem;
+    }
+
+    .control-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-block-end: 0.45rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .swatch {
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch.active {
+      transform: scale(1.15);
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    input[type="color"] {
+      inline-size: 32px;
+      block-size: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-block-start: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .status-msg {
+      margin-block-start: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      min-block-size: 1.3em;
+    }
+
+    /* Shopping Cart Slide-Over Drawer */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 40;
+      display: none;
+    }
+
+    .cart-backdrop.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-end: -100%;
+      inline-size: 100%;
+      max-inline-size: 430px;
+      block-size: 100vh;
+      background: var(--surface);
+      border-inline-start: 1px solid var(--border);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+    }
+
+    .cart-drawer.open {
+      inset-inline-end: 0;
+    }
+
+    .cart-header {
+      padding: 1.25rem;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+    }
+
+    .cart-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-block-end: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      inline-size: 26px;
+      block-size: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #e11d48;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-inline-start: 0.5rem;
+    }
+
+    /* Delivery & Checkout Section inside Cart */
+    .delivery-box {
+      margin-block-start: 1.25rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .delivery-box h3 {
+      font-size: 1rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .form-field {
+      margin-block-end: 0.85rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-block-end: 0.3rem;
+    }
+
+    .form-field input,
+    .form-field select {
+      inline-size: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .cart-footer {
+      padding: 1.25rem;
+      border-block-start: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-block-end: 0.35rem;
+      color: var(--muted);
+    }
+
+    .total-row.grand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-block-start: 0.5rem;
+      padding-block-start: 0.5rem;
+      border-block-start: 1px dashed var(--border);
+    }
+
+    .site-footer {
+      background: var(--surface);
+      border-block-start: 1px solid var(--border);
+      padding: 1rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-inline-size: 820px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <span class="brand">GLAMNAIL BAR • STUDIO</span>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode"> Dark Mode</button>
+        <button id="open-cart-btn" class="btn-icon" aria-label="Open shopping cart">
+           Cart <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="studio-grid">
+      <section class="panel" aria-label="Live Nail Preview">
+        <div class="panel-header">
+          <h1>Custom Nail Preview</h1>
+          <span id="active-finger-badge" class="pill-btn active">Editing: All Fingers</span>
+        </div>
+
+        <div class="preview-stage">
+          <svg id="nail-svg" viewBox="0 0 460 280" role="img" aria-label="Interactive five-finger nail customizer preview">
+            <defs>
+              <linearGradient id="gloss-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.12" />
+              </linearGradient>
+              <linearGradient id="chrome-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+              </linearGradient>
+            </defs>
+            <g id="fingers-container"></g>
+          </svg>
+          <p class="stage-hint">Click any individual nail above to customize it separately, or select "All Fingers".</p>
+        </div>
+
+        
+        <div class="summary-bar">
+          <div>
+            <strong id="design-summary">Medium Almond • Glossy</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">Custom Press-On / Studio Set</div>
+          </div>
+          <div class="price-tag" id="estimated-price">GHS 140.00</div>
+        </div>
+    </section>
+      <section class="panel" aria-label="Nail Customization Controls">
+        <div class="control-group">
+          <span class="control-label">1. Target Nail</span>
+          <div class="pill-row" id="finger-selector">
+            <button type="button" class="pill-btn active" data-finger="all">All Fingers</button>
+            <button type="button" class="pill-btn" data-finger="0">Thumb</button>
+            <button type="button" class="pill-btn" data-finger="1">Index</button>
+            <button type="button" class="pill-btn" data-finger="2">Middle</button>
+            <button type="button" class="pill-btn" data-finger="3">Ring</button>
+            <button type="button" class="pill-btn" data-finger="4">Pinky</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">2. Nail Shape</span>
+          <div class="pill-row" id="shape-selector">
+            <button type="button" class="pill-btn active" data-shape="almond">Almond</button>
+            <button type="button" class="pill-btn" data-shape="coffin">Coffin</button>
+            <button type="button" class="pill-btn" data-shape="square">Square</button>
+            <button type="button" class="pill-btn" data-shape="stiletto">Stiletto</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">3. Length</span>
+          <div class="pill-row" id="length-selector">
+            <button type="button" class="pill-btn" data-length="short">Short</button>
+            <button type="button" class="pill-btn active" data-length="medium">Medium</button>
+            <button type="button" class="pill-btn" data-length="long">Long</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">4. Base Polish Shade</span>
+          <div class="swatch-grid" id="color-swatches">
+            <button type="button" class="swatch active" data-color="#f4c2c2" style="background:#f4c2c2" aria-label="Soft Blush Pink"></button>
+            <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48" aria-label="Ruby Red"></button>
+            <button type="button" class="swatch" data-color="#f9a8d4" style="background:#f9a8d4" aria-label="Bubblegum Pink"></button>
+            <button type="button" class="swatch" data-color="#d6b4fc" style="background:#d6b4fc" aria-label="Lavender Mist"></button>
+            <button type="button" class="swatch" data-color="#fef3c7" style="background:#fef3c7" aria-label="Milky Cream"></button>
+            <button type="button" class="swatch" data-color="#1e1b18" style="background:#1e1b18" aria-label="Jet Black"></button>
+            <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="Pure White"></button>
+            <label for="custom-color-picker" style="font-size:0.8rem;color:var(--muted);">Custom:</label>
+            <input type="color" id="custom-color-picker" value="#f4c2c2" title="Pick custom polish color">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">5. Finish & Nail Art</span>
+          <div class="pill-row" id="finish-selector">
+            <button type="button" class="pill-btn active" data-finish="glossy">Glossy</button>
+            <button type="button" class="pill-btn" data-finish="matte">Matte</button>
+            <button type="button" class="pill-btn" data-finish="chrome">Pearl Chrome</button>
+          </div>
+          <div class="pill-row" id="art-selector" style="margin-block-start:0.5rem;">
+            <button type="button" class="pill-btn active" data-art="none">No Art</button>
+            <button type="button" class="pill-btn" data-art="french">French Tip</button>
+            <button type="button" class="pill-btn" data-art="gem">Crystal Gem</button>
+            <button type="button" class="pill-btn" data-art="heart">Mini Heart</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="nail-size-preset">6. Press-On Size Kit</label>
+          <select id="nail-size-preset" style="inline-size:100%;padding:0.55rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:600;">
+            <option value="XS (3, 6, 5, 7, 9)">XS (3, 6, 5, 7, 9)</option>
+            <option value="S (2, 5, 4, 6, 9)">S (2, 5, 4, 6, 9)</option>
+            <option value="M (1, 5, 4, 6, 8)" selected>M (1, 5, 4, 6, 8)</option>
+            <option value="L (0, 4, 3, 5, 7)">L (0, 4, 3, 5, 7)</option>
+            <option value="Full 20-Piece Sizing Kit (+GHS 15)">Full 20-Piece Sizing Kit (+GHS 15)</option>
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="randomize-btn" class="btn-secondary">Surprise</button>
+          <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+          <button type="button" id="add-to-cart-btn" class="btn-primary">Add Custom Set to Cart</button>
+        </div>
+        <p id="studio-status" class="status-msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <div id="cart-backdrop" class="cart-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Cart and Delivery">
+    <div class="cart-header">
+      <h2>Your Bag</h2>
+      <button type="button" id="close-cart-btn" class="btn-icon" aria-label="Close shopping cart">✕ Close</button>
+    </div>
+
+    <div class="cart-body">
+      <div id="cart-items-list"></div>
+
+      <div id="delivery-section" class="delivery-box" style="display:none;">
+        <h3>Delivery & Fulfillment</h3>
+
+        <div class="form-field">
+          <label for="delivery-zone">Delivery Method / Zone</label>
+          <select id="delivery-zone">
+            <option value="0" data-label="Studio Pickup (Ayeduase Main Rd)">Studio Pickup — Free (GHS 0.00)</option>
+            <option value="10" data-label="Ayeduase / Kotei / KNUST Campus">Local Rider: Ayeduase / Kotei / KNUST (+GHS 10.00)</option>
+            <option value="20" data-label="Kumasi Metro (Tech, Bomso, Ahodwo)">Kumasi Metro Dispatch (+GHS 20.00)</option>
+            <option value="35" data-label="Nationwide Express Courier">Nationwide Courier (Accra / Takoradi / etc.) (+GHS 35.00)</option>
+          </select>
+        </div>
+
+        <div class="form-field" id="address-field" style="display:none;">
+          <label for="delivery-address">Hostel / Street Address & Landmark *</label>
+          <input type="text" id="delivery-address" placeholder="e.g., Victory Towers, Room 12, Ayeduase">
+        </div>
+
+        <div class="form-field">
+          <label for="customer-phone">Recipient Name & WhatsApp Number *</label>
+          <input type="text" id="customer-phone" placeholder="e.g., Akosua - 0241234567">
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">GHS 0.00</span>
+      </div>
+      <div class="total-row">
+        <span>Delivery Fee</span>
+        <span id="cart-delivery-fee">GHS 0.00</span>
+      </div>
+      <div class="total-row grand">
+        <span>Total</span>
+        <span id="cart-grand-total">GHS 0.00</span>
+      </div>
+      <button type="button" id="checkout-btn" class="btn-primary" style="inline-size:100%;margin-block-start:0.85rem;">Complete Order</button>
+      <p id="cart-status" class="status-msg" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 GLAMNAIL BAR • Custom Nail Creation Studio • Ayeduase, Kumasi</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Dark / Light Mode Toggle (Saved in localStorage)
+      const themeToggle = document.getElementById("theme-toggle");
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.body.classList.toggle("dark-theme", isDark);
+        themeToggle.textContent = isDark ? " Light Mode" : "Dark Mode";
+      }
+      applyTheme(localStorage.getItem("glamnail-theme") || "light");
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = document.body.classList.contains("dark-theme") ? "light" : "dark";
+        localStorage.setItem("glamnail-theme", nextTheme);
+        applyTheme(nextTheme);
+      });
+
+      // 2. Interactive Nail Studio State
+      const fingerNames = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
+      const fingerX = [55, 140, 230, 320, 405];
+      const fingerBaseY = [195, 175, 165, 175, 195];
+      const fingerWidths = [38, 34, 36, 34, 28];
+
+      const state = {
+        selectedFinger: "all",
+        shape: "almond",
+        length: "medium",
+        nails: Array.from({ length: 5 }, () => ({
+          color: "#f4c2c2",
+          finish: "glossy",
+          art: "none"
+        }))
+      };
+
+      const fingersContainer = document.getElementById("fingers-container");
+      const studioStatus = document.getElementById("studio-status");
+
+      function calculateCurrentSetPrice() {
+        let price = 120;
+        if (state.length === "medium") price += 20;
+        if (state.length === "long") price += 40;
+        if (state.nails.some((n) => n.art !== "none")) price += 25;
+        if (state.nails.some((n) => n.finish === "chrome")) price += 20;
+        const sizeOption = document.getElementById("nail-size-preset").value;
+        if (sizeOption.includes("+GHS 15")) price += 15;
+        return price;
+      }
+
+      function getNailPath(cx, baseY, w, lengthMode, shape) {
+        const lenMap = { short: 58, medium: 82, long: 108 };
+        const h = lenMap[lengthMode] || 82;
+        const topY = baseY - h;
+        const hw = w / 2;
+
+        if (shape === "square") {
+          return `M ${cx - hw} ${baseY} L ${cx - hw} ${topY + 6} Q ${cx - hw} ${topY} ${cx - hw + 6} ${topY} L ${cx + hw - 6} ${topY} Q ${cx + hw} ${topY} ${cx + hw} ${topY + 6} L ${cx + hw} ${baseY} Q ${cx} ${baseY + 10} ${cx - hw} ${baseY} Z`;
+        }
+        if (shape === "coffin") {
+          const tipW = hw * 0.52;
+          return `M ${cx - hw} ${baseY} L ${cx - tipW} ${topY} L ${cx + tipW} ${topY} L ${cx + hw} ${baseY} Q ${cx} ${baseY + 10} ${cx - hw} ${baseY} Z`;
+        }
+        if (shape === "stiletto") {
+          return `M ${cx - hw} ${baseY} Q ${cx - hw * 0.7} ${topY + h * 0.45} ${cx} ${topY} Q ${cx + hw * 0.7} ${topY + h * 0.45} ${cx + hw} ${baseY} Q ${cx} ${baseY + 10} ${cx - hw} ${baseY} Z`;
+        }
+        return `M ${cx - hw} ${baseY} C ${cx - hw} ${topY + h * 0.35}, ${cx - hw * 0.45} ${topY}, ${cx} ${topY} C ${cx + hw * 0.45} ${topY}, ${cx + hw} ${topY + h * 0.35}, ${cx + hw} ${baseY} Q ${cx} ${baseY + 10} ${cx - hw} ${baseY} Z`;
+      }
+
+      function renderNails() {
+        fingersContainer.innerHTML = "";
+        const lenMap = { short: 58, medium: 82, long: 108 };
+        const h = lenMap[state.length];
+
+        state.nails.forEach((nail, idx) => {
+          const cx = fingerX[idx];
+          const baseY = fingerBaseY[idx];
+          const w = fingerWidths[idx];
+          const topY = baseY - h;
+          const isSelected = state.selectedFinger === String(idx);
+
+          const group = document.createElementNS("http://w3.org", "g");
+          group.setAttribute("class", `finger-group ${isSelected ? "selected" : ""}`);
+
+          const fingerSkin = document.createElementNS("http://w3.org", "rect");
+          fingerSkin.setAttribute("x", cx - w * 0.58);
+          fingerSkin.setAttribute("y", baseY - 12);
+          fingerSkin.setAttribute("width", w * 1.16);
+          fingerSkin.setAttribute("height", 75);
+          fingerSkin.setAttribute("rx", w * 0.55);
+          fingerSkin.setAttribute("fill", "#d8a48f");
+          group.appendChild(fingerSkin);
+
+          const nailD = getNailPath(cx, baseY, w, state.length, state.shape);
+          const clipId = `clip-nail-${idx}`;
+
+          const clipPath = document.createElementNS("http://w3.org", "clipPath");
+          clipPath.setAttribute("id", clipId);
+          const clipShape = document.createElementNS("http://w3.org", "path");
+          clipShape.setAttribute("d", nailD);
+          clipPath.appendChild(clipShape);
+          group.appendChild(clipPath);
+
+          const baseCoat = document.createElementNS("http://w3.org", "path");
+          baseCoat.setAttribute("d", nailD);
+          baseCoat.setAttribute("fill", nail.color);
+          baseCoat.setAttribute("stroke", isSelected ? "#be185d" : "rgba(0,0,0,0.2)");
+          baseCoat.setAttribute("stroke-width", isSelected ? "2.5" : "1");
+          group.appendChild(baseCoat);
+
+          const artLayer = document.createElementNS("http://w3.org", "g");
+          artLayer.setAttribute("clip-path", `url(#${clipId})`);
+
+          if (nail.art === "french") {
+            const tip = document.createElementNS("http://w3.org", "path");
+            const tipDepth = topY + h * 0.28;
+            tip.setAttribute("d", `M ${cx - w} ${topY - 5} L ${cx + w} ${topY - 5} L ${cx + w} ${tipDepth} Q ${cx} ${tipDepth + 12} ${cx - w} ${tipDepth} Z`);
+            tip.setAttribute("fill", nail.color === "#ffffff" ? "#f43f5e" : "#ffffff");
+            artLayer.appendChild(tip);
+          } else if (nail.art === "gem") {
+            const gem = document.createElementNS("http://w3.org", "circle");
+            gem.setAttribute("cx", cx);
+            gem.setAttribute("cy", baseY - 14);
+            gem.setAttribute("r", "4.5");
+            gem.setAttribute("fill", "#e0f2fe");
+            gem.setAttribute("stroke", "#38bdf8");
+            gem.setAttribute("stroke-width", "1.2");
+            artLayer.appendChild(gem);
+          } else if (nail.art === "heart") {
+            const heart = document.createElementNS("http://w3.org", "text");
+            heart.setAttribute("x", cx);
+            heart.setAttribute("y", baseY - h * 0.42);
+            heart.setAttribute("text-anchor", "middle");
+            heart.setAttribute("font-size", "14");
+            heart.setAttribute("fill", nail.color === "#e11d48" ? "#ffffff" : "#e11d48");
+            heart.textContent = "♥";
+            artLayer.appendChild(heart);
+          }
+
+          if (nail.finish === "glossy" || nail.finish === "chrome") {
+            const overlay = document.createElementNS("http://w3.org", "path");
+            overlay.setAttribute("d", nailD);
+            overlay.setAttribute("fill", nail.finish === "chrome" ? "url(#chrome-grad)" : "url(#gloss-grad)");
+            artLayer.appendChild(overlay);
+          }
+
+          group.appendChild(artLayer);
+
+          const label = document.createElementNS("http://w3.org", "text");
+          label.setAttribute("x", cx);
+          label.setAttribute("y", 268);
+          label.setAttribute("class", "finger-label");
+          label.textContent = fingerNames[idx];
+          group.appendChild(label);
+
+          group.addEventListener("click", () => selectFinger(String(idx)));
+          fingersContainer.appendChild(group);
+        });
+
+        const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+        document.getElementById("design-summary").textContent = `${cap(state.length)} ${cap(state.shape)}`;
+        document.getElementById("estimated-price").textContent = `GHS ${calculateCurrentSetPrice().toFixed(2)}`;
+      }
+
+      function applyToTargetNails(updater) {
+        if (state.selectedFinger === "all") {
+          state.nails.forEach(updater);
+        } else {
+          updater(state.nails[Number(state.selectedFinger)]);
+        }
+        renderNails();
+      }
+
+      function selectFinger(target) {
+        state.selectedFinger = target;
+        document.querySelectorAll("#finger-selector .pill-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.finger === target);
+        });
+        document.getElementById("active-finger-badge").textContent =
+          target === "all" ? "Editing: All Fingers" : `Editing: ${fingerNames[Number(target)]}`;
+        renderNails();
+      }
+
+      // Wire Studio Controls
+      document.querySelectorAll("#finger-selector .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectFinger(btn.dataset.finger));
+      });
+
+      document.querySelectorAll("#shape-selector .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#shape-selector .pill-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.shape = btn.dataset.shape;
+          renderNails();
+        });
+      });
+
+      document.querySelectorAll("#length-selector .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#length-selector .pill-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.length = btn.dataset.length;
+          renderNails();
+        });
+      });
+
+      document.querySelectorAll(".swatch").forEach((swatch) => {
+        swatch.addEventListener("click", () => {
+          document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+          swatch.classList.add("active");
+          const color = swatch.dataset.color;
+          document.getElementById("custom-color-picker").value = color;
+          applyToTargetNails((nail) => { nail.color = color; });
+        });
+      });
+
+      document.getElementById("custom-color-picker").addEventListener("input", (e) => {
+        document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+        applyToTargetNails((nail) => { nail.color = e.target.value; });
+      });
+
+      document.querySelectorAll("#finish-selector .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#finish-selector .pill-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyToTargetNails((nail) => { nail.finish = btn.dataset.finish; });
+        });
+      });
+
+      document.querySelectorAll("#art-selector .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#art-selector .pill-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyToTargetNails((nail) => { nail.art = btn.dataset.art; });
+        });
+      });
+
+       document.getElementById("nail-size-preset").addEventListener("change", renderNails);
+
+      document.getElementById("randomize-btn").addEventListener("click", () => {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        state.shape = pick(["almond", "coffin", "square", "stiletto"]);
+        state.length = pick(["short", "medium", "long"]);
+        const mainColor = pick(["#f4c2c2", "#e11d48", "#f9a8d4", "#d6b4fc", "#fef3c7", "#1e1b18", "#ffffff"]);
+        const accentColor = pick(["#f4c2c2", "#e11d48", "#f9a8d4", "#d6b4fc", "#fef3c7", "#ffffff"]);
+        const finish = pick(["glossy", "matte", "chrome"]);
+        const art = pick(["none", "french", "gem", "heart"]);
+
+        state.nails.forEach((nail, idx) => {
+          nail.color = idx === 3 ? accentColor : mainColor;
+          nail.finish = finish;
+          nail.art = idx === 3 ? art : (art === "french" ? "french" : "none");
+        });
+
+        document.querySelectorAll("#shape-selector .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.shape === state.shape));
+        document.querySelectorAll("#length-selector .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.length === state.length));
+        renderNails();
+        studioStatus.textContent = "Generated a fresh custom set!";
+      });
+      
+        document.getElementById("reset-btn").addEventListener("click", () => {
+        state.shape = "almond";
+        state.length = "medium";
+        state.nails.forEach((n) => { n.color = "#f4c2c2"; n.finish = "glossy"; n.art = "none"; });
+        selectFinger("all");
+        document.querySelectorAll("#shape-selector .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.shape === "almond"));
+        document.querySelectorAll("#length-selector .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.length === "medium"));
+        renderNails();
+        studioStatus.textContent = "Studio reset to default.";
+      });
+
+      // 3. Shopping Cart & Delivery System
+      let cart = JSON.parse(localStorage.getItem("glamnail-cart") || "[]");
+
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cartBackdrop = document.getElementById("cart-backdrop");
+      const deliveryZoneSelect = document.getElementById("delivery-zone");
+      const addressField = document.getElementById("address-field");
+      const cartStatus = document.getElementById("cart-status");
+
+      function openCart() {
+        cartDrawer.classList.add("open");
+        cartBackdrop.classList.add("open");
+        cartStatus.textContent = "";
+      }
+
+      function closeCart() {
+        cartDrawer.classList.remove("open");
+        cartBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("open-cart-btn").addEventListener("click", openCart);
+      document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+      cartBackdrop.addEventListener("click", closeCart);
+
+      function saveCart() {
+        localStorage.setItem("glamnail-cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      // Add current designed nail set to cart
+      document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+        const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+        const sizeLabel = document.getElementById("nail-size-preset").value;
+        const unitPrice = calculateCurrentSetPrice();
+        const uniqueColors = [...new Set(state.nails.map((n) => n.color))];
+        const finishes = [...new Set(state.nails.map((n) => cap(n.finish)))].join("/");
+        const arts = [...new Set(state.nails.map((n) => n.art).filter((a) => a !== "none"))];
+
+        const item = {
+          id: Date.now(),
+          title: `Custom ${cap(state.length)} ${cap(state.shape)} Set`,
+          details: `Size: ${sizeLabel} • Finish: ${finishes}${arts.length ? " • Art: " + arts.map(cap).join(", ") : ""}`,
+          colors: uniqueColors,
+          price: unitPrice,
+          qty: 1
+        };
+
+        cart.push(item);
+        saveCart();
+        studioStatus.textContent = "✔ Added to your bag!";
+        openCart();
+      });
+
+      deliveryZoneSelect.addEventListener("change", () => {
+        const fee = Number(deliveryZoneSelect.value);
+        addressField.style.display = fee > 0 ? "block" : "none";
+        renderCart();
+      });
+
+      function renderCart() {
+        const listEl = document.getElementById("cart-items-list");
+        const deliverySection = document.getElementById("delivery-section");
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById("cart-count").textContent = totalQty;
+
+        if (cart.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--muted);text-align:center;padding:2rem 0;">Your bag is empty. Design a custom nail set and add it here!</p>`;
+          deliverySection.style.display = "none";
+          document.getElementById("cart-subtotal").textContent = "GHS 0.00";
+          document.getElementById("cart-delivery-fee").textContent = "GHS 0.00";
+          document.getElementById("cart-grand-total").textContent = "GHS 0.00";
+          return;
+        }
+
+        deliverySection.style.display = "block";
+        listEl.innerHTML = "";
+
+        let subtotal = 0;
+        cart.forEach((item, index) => {
+          subtotal += item.price * item.qty;
+
+          const dotsHtml = item.colors
+            .map((c) => `<span style="display:inline-block;inline-size:12px;block-size:12px;border-radius:50%;background:${c};border:1px solid var(--border);margin-inline-end:4px;"></span>`)
+            .join("");
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <div>
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-meta">${item.details}</div>
+              <div>${dotsHtml}</div>
+              <div class="qty-controls" style="margin-block-start:0.5rem;">
+                <button type="button" class="qty-btn" data-action="dec" data-idx="${index}">−</button>
+                <span style="font-weight:700;font-size:0.9rem;">${item.qty}</span>
+                <button type="button" class="qty-btn" data-action="inc" data-idx="${index}">+</button>
+                <button type="button" class="remove-btn" data-action="remove" data-idx="${index}">Remove</button>
+              </div>
+            </div>
+            <div style="font-weight:800;color:var(--primary);white-space:nowrap;">
+              GHS ${(item.price * item.qty).toFixed(2)}
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+
+        // Wire quantity & remove buttons
+        listEl.querySelectorAll("[data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.idx);
+            const action = btn.dataset.action;
+            if (action === "inc") cart[idx].qty += 1;
+            if (action === "dec") {
+              cart[idx].qty -= 1;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            }
+            if (action === "remove") cart.splice(idx, 1);
+            saveCart();
+          });
+        });
+
+        const deliveryFee = Number(deliveryZoneSelect.value);
+        const grandTotal = subtotal + deliveryFee;
+
+        document.getElementById("cart-subtotal").textContent = `GHS ${subtotal.toFixed(2)}`;
+        document.getElementById("cart-delivery-fee").textContent = `GHS ${deliveryFee.toFixed(2)}`;
+        document.getElementById("cart-grand-total").textContent = `GHS ${grandTotal.toFixed(2)}`;
+      }
+
+      // Complete Order Validation
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        if (cart.length === 0) {
+          cartStatus.textContent = "Add a custom nail set to your bag first.";
+          return;
+        }
+
+        const deliveryFee = Number(deliveryZoneSelect.value);
+        const zoneLabel = deliveryZoneSelect.options[deliveryZoneSelect.selectedIndex].dataset.label;
+        const address = document.getElementById("delivery-address").value.trim();
+        const contact = document.getElementById("customer-phone").value.trim();
+
+        if (deliveryFee > 0 && address.length < 4) {
+          cartStatus.textContent = "Please enter your delivery hostel or street address.";
+          return;
+        }
+
+        if (contact.length < 7) {
+          cartStatus.textContent = "Please enter your name and WhatsApp number.";
+          return;
+        }
+
+        const totalText = document.getElementById("cart-grand-total").textContent;
+        cart = [];
+        saveCart();
+        document.getElementById("delivery-address").value = "";
+        document.getElementById("customer-phone").value = "";
+        cartStatus.textContent = `Order placed (${totalText}) via ${zoneLabel}! We'll message ${contact} shortly.`;
+      });
+
+      renderNails();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
+  
