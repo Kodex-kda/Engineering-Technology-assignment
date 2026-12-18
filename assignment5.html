@@ -1,0 +1,458 @@
+<DOCTYPE html>
+    <html lng="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <title>KOFI DARKWH AGYARE</title>
+        <style>
+          :root{
+            --bg: #6a7834;
+            --surface: #ffffff;
+            --text:#2a1e24;
+            --muted:#6b5861;
+            --primary: #c23b75;
+            --primary-dark:#9e295b;
+            --border:#f0d8e2;
+            --shadow:0 6px 20px rgb(42, 30, 36, 0.07)
+          }
+          body.dark-theme{
+            --bg:#1f576f;
+            --surface:#241c20;
+            --text:#894262;
+            --muted:#bfa9b3;
+            --primary:#e8669c;
+            --primary-dark:#c23b75;
+            --border:#3a2b33;
+            --shadow:0 6px 20px rgb(0, 0, 0, 0.35)
+          }
+          *{
+            box-sizing:border-box;
+            margin:0;
+            padding: 0;
+          }
+          body{
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color:rgb(38, 101, 115);
+            color:var (--text);
+            line-height: 1.6;
+            transition: background-color 0.25s, color 0.25s;
+          }
+          .container{
+            inline-size: 90%;
+            max-inline-size: 960px;
+            margin: 0 auto;
+          }
+          /* Header */
+          .site-header{
+            background:rgb(103, 125, 67);
+            border-block-end: 1px solid rgb(136, 104, 65);
+            position: sticky;
+            inset-block-start: 0;
+            z-index: 100;
+          }
+          .nav-wrapper{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+          }
+          .product{
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #7e3153;
+          }
+          .header-actions{
+            display: flex;
+            align-items:center;
+            gap: 0.75rem;
+          }
+          .cart-pill{
+            background: rgb(114, 34, 47);
+            color: #881448;
+            border:none;
+            padding: 0.45rem 0.95rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor:pointer;
+            font-family:inherit;
+            font-size: 0.9rem;
+          }
+          .cart-pill:hover{
+            background:rgb(150, 37, 37);
+          }
+          .theme-btn{
+            background:#062448;
+            color: #696705;
+            border: 1px solid rgb(156, 151, 94);
+            padding:o.4rem 0.75rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: inherit;
+          }
+          /* 2-Page View Switching */
+          .page-view{
+            display:none;
+          }
+          .page-view.active-view{
+            display:block;
+          }
+          /* Hero Banner */
+          .my{
+            padding: 2rem 0 1.25rem
+          }
+          .my-banner{
+            background: #1f576f;
+            border: 1px solid palevioletred;
+            border-radius: 16px;
+            padding:2rem 2.25rem;
+            box-shadow:#241c20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+          }
+          .my-copy{
+            max-inline-size:580px;
+          }
+          .badge{
+            display:inline-block;
+            background: #4060e1;
+            color: #c2d76f;
+            padding:0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size:0.82rem;
+            font-weight: 600;
+            margin-block-end: 0.65rem;
+          }
+          body.dark-theme .badge{
+            color: #315314;
+          }
+          .my-copy h1{
+            font-size:1.85rem;
+            line-height: 1.25;
+            margin-block-end: 0.5rem;
+          }
+          .my-copy p{
+            color: #36202b;
+          }
+          .btn-secondary{
+            background: #052134;
+            color: #6b5861;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+          }
+          .btn-secondary:hover{
+            background: darkgray;
+          }
+          /* Interactive Nail Customizer */
+          .customer-section{
+            padding: 0.5rem 0 4rem;
+          }
+          .customizer-box{
+            background: rgb(228, 121, 139);
+            border:ipx solid black;
+            border-radius: 16px;
+            box-shadow: #241c20;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+          }
+          .preview-stage{
+            background:linear-gradient(135deg, #fce4ec, #f3e5f5) ;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+          }
+          body.dark-theme .preview-stage{
+            background: linear-gradient(135deg, #2d1f26, #251b29);
+          }
+          .preview-stage svg{
+            inline-size:165px;
+            block-size: 215px;
+            filter: drop-shadow(0 10px 16px rgba(42, 30, 36, 0.18));
+            margin-block-end: 1rem;
+          }
+          .preview-caption{
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #491c34;
+          }
+          .costumer-controls{
+            padding:2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          .tag{
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1f576f;
+            font-weight: 700;
+          }
+          .customer-controls h2{
+            font-size: 1.45rem;
+            margin: 0.25 0 0.4rem;
+          }
+          .customer-controls > div > p{
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-block-end:1.5rem;
+          }
+          .control-grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+            margin-block-end: 1.5rem;
+          }
+          .control-block label{
+            display: block;
+            font-size: 600;
+            margin-block-end:0.35rem;
+          }
+          .control-block select{
+            inline-size:100%;
+            padding: 0.6rem 0.7rem;
+            border: 1px solid black;
+            border-radius: 8px;
+            background: #062448;
+            color: #2a1e24;
+            font-family: sans-serif;
+            font-size: 0.92rem;
+          }
+          .swatch-row{
+            display:flex;
+            gap: 0.55;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-block-start: 0.2rem;
+          }
+          .swatch-btn{
+            inline-size: 30px;
+            block-size: 30px;
+            border-radius: 50%;
+            border: 2px solid blueviolet;
+            cursor: pointer;
+            transition: transform 0.15s;
+          }
+          .swatch-btn.active{
+            outline: 2px solid navajowhite;
+            outline-offset: 2px;
+            transform: scale(1.1);
+          }
+          .card-footer{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-block-start: 1.15rem;
+            border-block-start: 1px solid black;
+            gap:1rem;
+            flex-wrap:wrap;
+          }
+          .price{
+            font-size: 1.25;
+            font-weight: 700;
+          }
+          .btn-secondary{
+            background:#2d1f26;
+            color: #4060e1;
+            border:none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-weight:600;
+            cursor:pointer;
+            font-family: inherit;
+            transition: 0.2s;
+          }
+          .btn-secondary:hover{
+            background: #251b29;
+          }
+          .btn-outline{
+            background:transparent;
+            border: ipx solid var(--primary);
+            color: var(--primary);
+            padding:0.55rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-block;
+          }
+          .btn-outline:hover{
+            background: var(--primary);
+            color: #80e726;
+          }
+          .full-width{
+            inline-size: 100%;
+            padding:0.85rem;
+            font-size:1rem;
+          }
+        </style>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container nav-wrapper">
+              <span class="brand" id="brand-home">GLAM NAIL BAR</span>
+              <div class="header-actions">
+                 <button id="cart-nav-btn" classs="cart-pill" type="button">Cart (<span id="cart-count">0</span>)</button>
+                 <button id="theme-toggle" class="theme-btn" type="button">Dark Mode</button>
+              </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="shop-view" class="page-view active-view">
+               <section class="my container">
+                  <div class="my-banner">
+                    <div class="my-copy">
+                        <span class="badge">Delivery & Pickup</span>
+                        <h1>Reusable Hancrafted Press-On Nails</h1>
+                        <p>Sure to make heads turn</p>
+                    </div>
+                    <button type="button" class="btn-secondary" id="hero-bad-btn">View Shopping Bag</button>
+                  </div>
+               </section>
+
+               <section class="costumer-section container" aria-label="Custom Nail Set Designer">
+                <div class="customizer-box">
+                    <div class=preview-stage>
+                        <svg id="live-nail-svg" viewBox="0 0 160 210" role="img" aria-label="live preview of your custom press-on nail">
+                            <path id="nail-base-path" d="M48, 185 L48, 70 Q80, 15 122,70 L112, 185 Z" fill="#f4b8c8" stroke="#ffffff" stroke-width="3"/>
+                            <path id="nail-frech-tip" d="M48,70 Q80,15 112, 70 Q80, 86 48, 70Z" fill="#ffffff" style="display:none;"/>
+                            <g id="nail-foil-group" style="display:none;">
+                                <circle cx="72" cy="85" r="5" fill="#ffd54f"/>
+                                <circle cx="92" cy="112" r="4" fill="ffd54f"/>
+                                <circle cx="70" cy="140" r="4.5" fill="ffd54f"/>
+                            </g>
+                            <polygon id="nail-gem" points="80, 148 87, 156 80, 164 73, 156" fill="#e0f7fa" stroke="#ffffff" stroke-width="1.5"  style="display:none;"/>
+                            <path id="nail-glodd-highlight" d="M62, 72 Q65, 115 62, 162" fill="none" stroke="ffffff" stroke-width="5" stroke-linecap="round" stroke-capacity="0,55"/>
+                        </svg>
+                    </div>
+
+                    <div class="costumer-contrls">
+                        <div>
+                            <span class="tag">Custom Nail Studio</span>
+                            <h2>Customize Your Press-On Nails</h2>
+                            <p>Pick your shape, color, finish and nail accent.</p>
+
+                            <div class="contrl-grid">
+                                <div class="control-block">
+                                    <label for="custom-shape">1.Nail Shape</label>
+                                    <sekect id="custon-shape">
+                                        <option value="Almond" selected>Almond</option>
+                                        <option value="Coffin">Coffin</option>
+                                        <option value="Square">Square</option>
+                                        <option value="Stiletto">Stiletto</option>
+                                    </sekect>
+                                </div>
+                                
+                                <div class="control-block">
+                                    <label>2.Base color</label>
+                                    <div class="swatch-row" role="group" aria-label="Choose base nail color">
+                                        <button type="button" class="swatch-btn active" data-colour="aguamarine" data-name="Bluish-Pink" style="background:beige;" aria-label="Bluish Pink"></button>
+                                        <button type="button" class="swatch-btn" data-colour="#b71c1c" data-name="Warm Nude" style="background:rgb(39, 36, 133);" aria-label="warm Nude"></button>
+                                        <button type="button" class="swatch-btn" data-colour="blue" data-name="Crimson RED" style="background:rgb(180, 180, 30);" aria-label="Crimson Red"></button>
+                                        <button type="button" class="swatch-btn" data-colour="pink" data-name="Jet Black" style="background:rgb(33, 196, 19);" aria-label="Jet Black"></button>
+                                    </div>
+                                </div>
+                                <div clas="control-block">
+                                    <label for="custom-finish">3.Topcoat Finsh</label>
+                                    <select id="custom-finish">
+                                        <option value="Glossy" data-extra="0" selected>HIgh-Shine Glossy</option>
+                                        <option value="Matte" data-extra="10">Velvet Matte (+GHC 20.00)</option>
+                                        <option value="Chrome" data-extra="20">Pearl Chrome Shimmer (+GHC 20.00)</option>
+                                    </select>
+
+                                </div>
+
+                                <div class="control-block">
+                                    <label for="custom-accent">4. Nail Art Accent</label>
+                                    <select id="custom-accent">
+                                        <option value="Solid Color" data-extra="0" selected>None / Solid Color</option>
+                                        <option value="French Tips" data-extra="15">Clasic White Tips (+GHC 15.00)</option>
+                                        <option value="Gold Foil" data-exxtra="20">Gold Foil Flacks (+GHC 20.00)</option>
+                                        <option value="Crysrtal Gem" data-extra="25">Crystal Rhinestone Accent (+GHC 25.00)</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <span class="price" id="custom-price-display">GHC 140.00</span>
+                            <button type="button" class="btn-secondary" id="add-custom-btn">+ Add Custom Set to Cart</button>
+                        </div>
+                    </div>
+                </div>
+               </section>
+            </div>
+
+            <div id="checkout-view" class="page-view">
+                <section class="cointainer checkout-wrapper">
+                    <button type="button" class="btn-outline" id="back-shop-btn">Back to Customizer</button>
+
+                    <div class="checkout-loyout">
+                        <div class="panel">
+                            <h2>Your Custom Sets</h2>
+                            <div id="cart-items-container"></div>
+
+                            <div class="summary-row">
+                                <span>Delivery</span>
+                                <span id="delivery-amount">GHC 50.00</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span id="total-amount">GHC 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <h2>Delivery & Payment Details</h2>
+                            <form id="checkout-form" novalidate>
+                                <div class="form-group">
+                                    <label for="customer-name">Full Name</label>
+                                    <input type="text" id="customer-name" placeholder="E.G., Kofi Manu"required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="customer-phone">Phone / WhatsApp Number</label>
+                                    <input type="tel" id="customer-phone" placeholder="E.G., 024 456 3354">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="delivery-address">Delivery Location</label>
+                                    <textarea id="delivery-address" rpes="2" placeholder="E.g., KNUST Library Mall"></textarea>
+                                </div>
+                                 <div class="form-group">
+                                    <label for="payment-methid">Payment Methid</label>
+                                    <select id="payment-methid">
+                                        <option value="Mobile Money (MTN MoMo / Telecel Cash)">Mobile Money (MTN MoMo / Telecel Cash)</option>
+                                        <option value="Pay on Delivery / Pickup">Pay on Delivery / Pickup</option>
+                                    </select>
+                                 </div>
+
+                                 <p id="form-feedback" class="feedback" aria-live="polite"></p>
+                                 <button type="submit" class="btn-secondary full-width">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <div id="toast" class="toast" role="status" aria-live="polite">Added to Cart!</div>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2026 GLAMNAIL BAR. Kumasi. Pre-Order Ony</p>
+            </div>
+        </footer>
+    </body>
+    </html>
